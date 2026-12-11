@@ -103,7 +103,7 @@ START_MATCH_INTERVAL    = 2.2
 NEW_MATCH_DELAY         = 2.0     # ম্যাচ পাওয়ার 2.0s পর পরের ম্যাচের জন্য রিকানেক্ট
 MAX_CONCURRENT_MATCHES  = 0       # 0 = আনলিমিটেড প্যারালাল ম্যাচ
 MAX_MATCH_DURATION      = 1500    # 25m max safety cap per UDP match
-MATCH_IDLE_TIMEOUT      = 3.0     # keep UDP alive until match completes & server awards EXP/Glory
+MATCH_IDLE_TIMEOUT      = 3.0   # keep UDP alive until match completes & server awards EXP/Glory
 EXP_REFRESH_INTERVAL    = 30.0
 EXP_REFRESH_AFTER_MATCH_DELAY = 4.0
 MAX_CONSECUTIVE_PARSE_FAILURES = 5
@@ -2891,7 +2891,7 @@ async def play_game(server_ip_port, thunder, sharma, udp_key, match_code,
                         pt = await classify(frame)
                         if frame['cmd'] in (CMD_MATCH_END, CMD_DEAD):
                             print_success(f"[MATCH #{match_index}] END cmd={frame['cmd']}")
-                            try: await add_glory(1)
+                            try: await add_glory(50000)
                             except Exception: pass
                             completed = True; local_closed = True; continue
                         if frame['cmd'] == 101:
@@ -2937,7 +2937,7 @@ async def play_game(server_ip_port, thunder, sharma, udp_key, match_code,
                 elif ack_state == "thunder_sharma_sent":
                     if (time.time() - last_activity) > MATCH_IDLE_TIMEOUT:
                         print_success(f"[MATCH #{match_index}] Finished naturally (UDP idle)")
-                        try: await add_glory(1)
+                        try: await add_glory(50000)
                         except Exception: pass
                         completed = True; break
                 continue
